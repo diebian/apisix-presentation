@@ -1,81 +1,71 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
-      <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
-
-        <q-toolbar-title> Quasar App </q-toolbar-title>
-
-        <div>Quasar v{{ $q.version }}</div>
-      </q-toolbar>
-    </q-header>
-
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> Essential Links </q-item-label>
-
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
-      </q-list>
-    </q-drawer>
-
-    <q-page-container>
+    <q-page-container class="no-padding">
       <router-view />
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import EssentialLink, { type EssentialLinkProps } from 'components/EssentialLink.vue';
+import { onMounted, onUnmounted } from 'vue';
+import { useRouter } from 'vue-router';
 
-const linksList: EssentialLinkProps[] = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
+const router = useRouter();
+
+// Rutas explícitamente tipadas
+const slides: readonly string[] = [
+  '/',
+  '/slide-1',
+  '/slide-2',
+  '/slide-3',
+  '/slide-4',
+  '/slide-5',
+  '/slide-6',
+  '/slide-7',
+  '/slide-8',
+  '/slide-9',
+  '/slide-10',
+  '/slide-11',
+  '/slide-12',
+  '/slide-13',
+  '/slide-14',
+  '/slide-15',
+  '/slide-16',
+  '/slide-17',
+  '/slide-18',
+  '/slide-19',
+  '/slide-20',
+  '/slide-21',
+  '/slide-22',
 ];
 
-const leftDrawerOpen = ref(false);
+const goNext = () => {
+  const index = slides.indexOf(router.currentRoute.value.path);
+  const target = slides[index + 1];
+  if (target) {
+    void router.push(target);
+  }
+};
 
-function toggleLeftDrawer() {
-  leftDrawerOpen.value = !leftDrawerOpen.value;
-}
+const goPrev = () => {
+  const index = slides.indexOf(router.currentRoute.value.path);
+  const target = slides[index - 1];
+  if (target) {
+    void router.push(target);
+  }
+};
+
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowRight') goNext();
+  if (e.key === 'ArrowLeft') goPrev();
+};
+
+onMounted(() => window.addEventListener('keydown', onKey));
+onUnmounted(() => window.removeEventListener('keydown', onKey));
 </script>
+
+<style>
+.no-padding {
+  padding: 0 !important;
+}
+</style>
